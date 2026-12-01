@@ -109,7 +109,7 @@ const skillPageUrl = SKILL_PAGE_URL;
 const MAIN_SITE_URL = 'https://stable.xyz/';
 const DOCS_URL = 'https://docs.stable.xyz/';
 const GITHUB_URL = 'https://github.com/stablelabs/agentic.stable.xyz';
-const FAUCET_URL = 'https://faucet.stable.xyz/';
+const FAUCET_URL = 'https://www.stable.xyz/faucet';
 const CLI_COMMANDS = [
   `npm install --global @stablechain/agent-wallet-cli@${CLI_VERSION}`,
   'export WALLET_STATE_DIR="$HOME/.agent-wallet-erc20"',

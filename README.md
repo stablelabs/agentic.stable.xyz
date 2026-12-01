@@ -8,7 +8,7 @@ USDT0 allowances and ERC-20 `transferFrom` payments. The owner approves spending
 
 ## Demo
 
-Requires MetaMask, [test USDT0](https://faucet.stable.xyz), and an agent with terminal access, Node.js 22+ and persistent signer storage. Network: Stable Testnet, chain `2201`.
+Requires MetaMask, [test USDT0](https://www.stable.xyz/faucet), and an agent with terminal access, Node.js 22+ and persistent signer storage. Network: Stable Testnet, chain `2201`.
 
 1. Add Stable Testnet to MetaMask from the header (optional; connecting also adds it), then connect MetaMask.
 2. Paste the setup prompt into your agent chat. Open its approval link in the same browser.
