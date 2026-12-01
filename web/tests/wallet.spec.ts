@@ -1091,7 +1091,7 @@ test('keeps setup links reachable on desktop and phone before connecting', async
     await expect(addNetworkButton(page)).toBeVisible();
     const faucet = page.getByRole('link', { name: 'Get test USDT0' });
     await expect(faucet).toBeVisible();
-    await expect(faucet).toHaveAttribute('href', 'https://faucet.stable.xyz/');
+    await expect(faucet).toHaveAttribute('href', 'https://www.stable.xyz/faucet');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
