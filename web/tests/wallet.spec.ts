@@ -1588,3 +1588,23 @@ test('suggests a chat request that fits the remaining allowance and copies it', 
     'Send 0.005 USDT0 to 0x…',
   );
 });
+
+test('replaces the page text in the HTML with the app once JavaScript runs', async ({ page }) => {
+  await fixture(page);
+  await page.goto('/');
+  await showAll(page);
+  await expect(page.locator('.prerendered')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Agent payments', exact: true })).toHaveCount(1);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows the page text and the five steps', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Agent payments', exact: true })).toBeVisible();
+    for (const step of ['Connect wallet', 'Configure signer', 'Approve allowance', 'Fund gas', 'Send payment'])
+      await expect(page.getByRole('listitem').filter({ hasText: step })).toBeVisible();
+    await expect(page.getByRole('link', { name: /llms\.txt/ })).toHaveAttribute('href', '/llms.txt');
+  });
+});
