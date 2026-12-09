@@ -23,6 +23,7 @@ for (const file of [
   'packages/cli/README.md',
   'docs/cli.md',
   'skills/agent-wallet-cli/SKILL.md',
+  'web/public/llms.txt',
 ]) {
   const source = await read(file);
   const pins = [...source.matchAll(/@stablechain\/agent-wallet-cli@([\d.]+)/g)];
@@ -39,4 +40,9 @@ for (const file of [
     await access(resolve(root, packageSource ? '.' : dirname(file), destination));
   }
 }
+// llms.txt links the skill and docs at the release tag, so they must move with it.
+const tags = [...(await read('web/public/llms.txt')).matchAll(/\/(cli-v[\d.]+)\//g)];
+assert.ok(tags.length, 'llms.txt must link the skill and docs at the release tag.');
+for (const tag of tags)
+  assert.equal(tag[1], `cli-v${version}`, 'llms.txt links a different release tag.');
 console.error(`Release ${version}: CLI, website, skill, docs and local links agree.`);

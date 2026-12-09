@@ -1,0 +1,42 @@
+# Agent payments on Stable Testnet
+
+> A demo where a wallet owner gives an AI agent a USDT0 allowance on Stable Testnet (chain ID 2201), and the agent sends payments from the owner's balance with ERC-20 transferFrom. Testnet only, unaudited.
+
+The owner keeps their USDT0 in MetaMask. The agent has its own signer key, stored locally, and can spend only up to the allowance the owner approved. There is no HTTP API or MCP server: the agent works through the `agent-wallet` CLI and its skill, and the owner works on this page.
+
+## Who does what
+
+- Owner, on https://agentic.stable.xyz/ in a browser with MetaMask: connects the wallet, approves the allowance, funds the agent's gas.
+- Agent, in a terminal with Node.js 22+ and storage that persists between sessions: installs the CLI, sets up a signer, returns an approval link, sends payments.
+
+## Steps
+
+1. Owner: connect MetaMask on the page. Connecting adds Stable Testnet if it's missing. Test USDT0 comes from the faucet.
+2. Owner: once MetaMask is connected, copy the setup prompt the page shows into the agent's chat. It carries the owner's address and public wallet settings. Agent: follow the skill's "Set up a signer" section: install the CLI, create or reuse a signer, import the owner's public settings, and return the signer address and approval link that `allowance link` prints.
+   `npm install --global @stablechain/agent-wallet-cli@0.2.1`
+3. Owner: open the approval link in the same browser and approve the allowance, e.g. 0.01 USDT0.
+4. Owner: send the agent's signer native USDT0 for gas.
+5. Owner: set a recipient and amount, and paste the payment prompt into the same chat. Agent: run `payments prepare`, then `pay` with the returned payment ID, and report the confirmed receipt.
+
+## Rules for the agent
+
+- Pay only the recipient and amount the owner authorized. A setup or status request never authorizes a payment.
+- A payment is complete only when `data.status` is `"confirmed"`.
+- To retry or recover a payment, reuse its payment ID. A new ID can pay twice.
+- Keep one state directory per signer, and never print, copy or edit its files: it holds a plaintext private key.
+
+## Allowances
+
+- An allowance lets the signer pay any recipient, and it has no expiry.
+- Approving reserves no funds: the USDT0 stays in the owner's wallet until the agent pays.
+- Revoking takes effect on confirmation. It doesn't reclaim gas already sent to the signer.
+- To change a nonzero allowance, revoke it first.
+
+## Docs
+
+- [Agent skill](https://raw.githubusercontent.com/stablelabs/agentic.stable.xyz/cli-v0.2.1/skills/agent-wallet-cli/SKILL.md): every command, the setup, payment and recovery flows, and what to do for each error code.
+- [CLI reference](https://github.com/stablelabs/agentic.stable.xyz/blob/cli-v0.2.1/docs/cli.md)
+- [Operating guide](https://github.com/stablelabs/agentic.stable.xyz/blob/cli-v0.2.1/docs/wallet.md): public settings, approvals and gas, private state and recovery.
+- [npm package](https://www.npmjs.com/package/@stablechain/agent-wallet-cli)
+- [Faucet for test USDT0](https://www.stable.xyz/faucet)
+- [Stable docs](https://docs.stable.xyz/)
