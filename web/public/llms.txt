@@ -12,7 +12,7 @@ The owner keeps their USDT0 in MetaMask. The agent has its own signer key, store
 ## Steps
 
 1. Owner: connect MetaMask on the page. Connecting adds Stable Testnet if it's missing. Test USDT0 comes from the faucet.
-2. Owner: copy the setup prompt from the page into the agent's chat. Agent: install the CLI, create or reuse a signer, import the owner's public settings, and return the signer address and approval link that `allowance link` prints.
+2. Owner: once MetaMask is connected, copy the setup prompt the page shows into the agent's chat. It carries the owner's address and public wallet settings. Agent: follow the skill's "Set up a signer" section: install the CLI, create or reuse a signer, import the owner's public settings, and return the signer address and approval link that `allowance link` prints.
    `npm install --global @stablechain/agent-wallet-cli@0.2.1`
 3. Owner: open the approval link in the same browser and approve the allowance, e.g. 0.01 USDT0.
 4. Owner: send the agent's signer native USDT0 for gas.

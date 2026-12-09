@@ -1605,6 +1605,8 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('heading', { name: 'Agent payments', exact: true })).toBeVisible();
     for (const step of ['Connect wallet', 'Configure signer', 'Approve allowance', 'Fund gas', 'Send payment'])
       await expect(page.getByRole('listitem').filter({ hasText: step })).toBeVisible();
-    await expect(page.getByRole('link', { name: /llms\.txt/ })).toHaveAttribute('href', '/llms.txt');
+    await expect(
+      page.getByRole('link', { name: 'How an agent uses this demo (llms.txt)' }),
+    ).toHaveAttribute('href', '/llms.txt');
   });
 });
