@@ -1087,7 +1087,7 @@ test('keeps setup links reachable on desktop and phone before connecting', async
     await expect(github).toBeVisible();
     await expect(github).toHaveAttribute('href', 'https://github.com/stablelabs/agentic.stable.xyz');
     await expect(docs).toBeVisible();
-    await expect(docs).toHaveAttribute('href', 'https://docs.stable.xyz/');
+    await expect(docs).toHaveAttribute('href', 'https://www.stable.xyz/docs/');
     await expect(addNetworkButton(page)).toBeVisible();
     const faucet = page.getByRole('link', { name: 'Get test USDT0' });
     await expect(faucet).toBeVisible();

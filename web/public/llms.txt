@@ -39,4 +39,4 @@ The owner keeps their USDT0 in MetaMask. The agent has its own signer key, store
 - [Operating guide](https://github.com/stablelabs/agentic.stable.xyz/blob/cli-v0.2.1/docs/wallet.md): public settings, approvals and gas, private state and recovery.
 - [npm package](https://www.npmjs.com/package/@stablechain/agent-wallet-cli)
 - [Faucet for test USDT0](https://www.stable.xyz/faucet)
-- [Stable docs](https://docs.stable.xyz/)
+- [Stable docs](https://www.stable.xyz/docs/)
