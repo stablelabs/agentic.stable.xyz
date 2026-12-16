@@ -4,7 +4,7 @@
   "account_id": "800c4ef344ae29a93b1588a10962b72c",
   "main": "web/deployment/worker.ts",
   "compatibility_date": "2026-10-14",
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "previews": {},
   "routes": [{ "pattern": "agentic.stable.xyz", "custom_domain": true }],
