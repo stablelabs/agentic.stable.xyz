@@ -1,7 +1,17 @@
 /wallet-config.json
   Cache-Control: no-store
 
+# HSTS comes from the stable.xyz zone, not from here.
+#
+# Content-Security-Policy is enforced and holds only frame-ancestors: nobody
+# may frame the site. Content-Security-Policy-Report-Only is the full policy,
+# reported to PostHog and never blocking. The two sha256 sources are the inline
+# <script> and <style> in web/index.html; change either and the hash must
+# change too (tests/site-files.test.ts checks this).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-rDJzzWAKWQFgOOBmP1hX7cHgW0nZw27+ys9Pjm8/PyY='; style-src 'self' 'sha256-4Oqh5Pm66tZVKG6LqbwudP7RnSeHDR4d1BNbwVlJ6vE='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rpc.testnet.stable.xyz; frame-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri https://us.i.posthog.com/report/?token=phc_NpoXZtEp7eBCCrKYFxcrfyYqEad6g6x9U3fw87YNPx8&sample_rate=1; report-to posthog
+  Reporting-Endpoints: posthog="https://us.i.posthog.com/report/?token=phc_NpoXZtEp7eBCCrKYFxcrfyYqEad6g6x9U3fw87YNPx8&sample_rate=1"
