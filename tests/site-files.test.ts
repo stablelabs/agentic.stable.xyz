@@ -68,26 +68,24 @@ async function siteHeaders() {
   return headers;
 }
 
-const REPORT_URL = 'https://us.i.posthog.com/report/?token=phc_NpoXZtEp7eBCCrKYFxcrfyYqEad6g6x9U3fw87YNPx8&sample_rate=1';
-
 it('_headers forbids framing the site', async () => {
   const headers = await siteHeaders();
   expect(headers.get('x-frame-options')).toBe('DENY');
-  expect(headers.get('content-security-policy')).toBe("frame-ancestors 'none'");
 });
 
-it('_headers reports the full policy to PostHog without enforcing it', async () => {
+it('_headers enforces the full policy and reports nothing', async () => {
   const headers = await siteHeaders();
-  const policy = headers.get('content-security-policy-report-only') ?? '';
+  expect(headers.has('content-security-policy-report-only')).toBe(false);
+  expect(headers.has('reporting-endpoints')).toBe(false);
+  const policy = headers.get('content-security-policy') ?? '';
   const directives = new Map(policy.split(';').map((part) => {
     const [name, ...values] = part.trim().split(/\s+/);
     return [name, values] as const;
   }));
   expect(directives.get('frame-ancestors')).toEqual(["'none'"]);
   expect(directives.get('object-src')).toEqual(["'none'"]);
-  expect(directives.get('report-uri')).toEqual([REPORT_URL]);
-  expect(directives.get('report-to')).toEqual(['posthog']);
-  expect(headers.get('reporting-endpoints')).toBe(`posthog="${REPORT_URL}"`);
+  expect(directives.has('report-uri')).toBe(false);
+  expect(directives.has('report-to')).toBe(false);
   expect(directives.get('script-src')).not.toContain("'unsafe-inline'");
   expect(directives.get('script-src')).not.toContain("'unsafe-eval'");
 
